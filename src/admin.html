@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Form Filler — Admin Console</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="admin.js"></script>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <div>
+          <h1>Admin Console</h1>
+          <p style="color: var(--muted); margin-top: 4px;">
+            Curate questionnaire templates, context integrations and reviewer workflows.
+          </p>
+        </div>
+        <div class="action-group">
+          <button class="secondary">Draft saved</button>
+          <button>Publish changes</button>
+        </div>
+      </header>
+
+      <main class="grid two">
+        <section class="card" style="min-height: 320px;">
+          <div class="action-bar">
+            <h2 style="margin: 0;">Question bank</h2>
+            <div class="filter-group">
+              <button class="filter">All (60)</button>
+              <button class="filter">AI governance (24)</button>
+              <button class="filter">Data &amp; privacy (18)</button>
+              <button class="filter">Operations (18)</button>
+            </div>
+          </div>
+
+          <div class="question-list" id="question-list"></div>
+
+          <button style="margin-top: 16px;" id="add-question">Add question</button>
+        </section>
+
+        <section class="card" style="min-height: 320px;">
+          <h2 style="margin-bottom: 12px;">Context sources</h2>
+          <p style="color: var(--muted); margin-bottom: 16px;">
+            Configure AI context blending. Drag to prioritize which sources to consult first.
+          </p>
+
+          <div class="grid" id="sources-grid"></div>
+
+          <div style="margin-top: 24px; display: flex; gap: 12px;">
+            <button class="secondary" id="add-source">Add source</button>
+            <button class="secondary">Sync now</button>
+          </div>
+        </section>
+
+        <section class="card" style="grid-column: 1 / -1;">
+          <div class="action-bar">
+            <h2 style="margin: 0;">Review pipeline</h2>
+            <button class="secondary">Edit SLA</button>
+          </div>
+          <table class="table" style="margin-top: 16px;">
+            <thead>
+              <tr>
+                <th>Stage</th>
+                <th>Team</th>
+                <th>Notifications</th>
+                <th>Due</th>
+              </tr>
+            </thead>
+            <tbody id="review-table"></tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

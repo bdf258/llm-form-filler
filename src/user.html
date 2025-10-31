@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Form Filler — Workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script defer src="user.js"></script>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <div>
+          <h1>AI Form Filler</h1>
+          <p style="color: var(--muted); margin-top: 4px;">
+            Guided drafting workspace for Unit4 compliance questionnaires
+          </p>
+        </div>
+        <div class="action-group">
+          <button class="secondary">Autosave synced • 2m ago</button>
+          <button>Submit draft</button>
+        </div>
+      </header>
+
+      <div class="layout">
+        <main>
+          <section class="card" style="margin-bottom: 24px;">
+            <div class="progress">
+              <div class="question-counter" id="question-counter">Question 1 of 60</div>
+              <div class="progress-bar">
+                <span id="progress-bar" style="width: 5%;"></span>
+              </div>
+              <div class="badge">Form: AI Governance Review</div>
+            </div>
+            <div class="question-nav" style="margin-top: 20px;">
+              <button class="secondary" id="prev-question">Previous</button>
+              <button id="next-question">Next</button>
+            </div>
+          </section>
+
+          <section class="card" id="question-card">
+            <div style="display: flex; justify-content: space-between; gap: 12px; align-items: flex-start;">
+              <div>
+                <h2 id="question-title">AI system identification</h2>
+                <p id="question-description" style="color: var(--muted); margin-top: 8px;"></p>
+              </div>
+              <div class="tag-list" id="question-tags"></div>
+            </div>
+            <div class="inline-list" style="margin-top: 16px;">
+              <span>Suggested sources:</span>
+              <div class="inline-list" id="question-sources"></div>
+            </div>
+            <div class="markdown-editor" style="margin-top: 24px;">
+              <div>
+                <label for="response" style="display: block; margin-bottom: 8px; font-weight: 500;">Your response</label>
+                <textarea id="response" placeholder="Draft your answer in Markdown..."></textarea>
+              </div>
+              <div>
+                <label style="display: block; margin-bottom: 8px; font-weight: 500;">Live preview</label>
+                <div class="preview" id="preview"></div>
+              </div>
+            </div>
+            <div class="action-bar" style="margin-top: 24px;">
+              <div class="action-group">
+                <button class="secondary" id="insert-outline">Generate outline</button>
+                <button class="secondary" id="insert-summary">Summarize sources</button>
+              </div>
+              <div style="color: var(--muted); font-size: 0.85rem;" id="status-text">
+                Draft saved • synced from LinkedIn profile 10m ago
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <aside class="sidebar">
+          <section class="sidebar-section" style="border-bottom: 1px solid var(--border);">
+            <h3>AI assistant</h3>
+            <div class="chat-thread" id="chat-thread">
+              <div class="chat-message assistant">
+                Here’s a structured outline based on the company profile and past submissions. Would you like to insert it into your draft?
+              </div>
+              <div class="chat-message user">
+                Summarize the LinkedIn context in 3 bullet points.
+              </div>
+              <div class="chat-message assistant">
+                • SaaS provider of ERP for services organisations.
+                <br />• Global footprint with primary operations in EU and North America.
+                <br />• Active AI initiatives led by the Innovation Lab and HR analytics team.
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px; margin-top: 12px;">
+              <input
+                type="text"
+                id="chat-input"
+                placeholder="Ask the assistant..."
+                style="flex: 1; border-radius: 12px; border: 1px solid var(--border); padding: 12px;"
+              />
+              <button id="chat-send">Send</button>
+            </div>
+          </section>
+
+          <section class="sidebar-section">
+            <h3>Comments & reviews</h3>
+            <div class="comment-card">
+              <strong>Reviewer · Legal</strong>
+              Emphasize DPIA completion if personal data is mentioned.
+            </div>
+            <div class="comment-card">
+              <strong>Reviewer · Data Office</strong>
+              Validate terminology consistency with the data catalog.
+            </div>
+            <button class="secondary" style="align-self: flex-start;">View all threads</button>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </body>
+</html>
